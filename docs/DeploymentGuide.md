@@ -171,7 +171,7 @@ Refer to the Web Database Workload Requirements section for database instance co
 
 ## Trust Certificates Pre-work
 
-Your Software Risk Manager instance can trust self-signed certificates or certificates issued by certificate authorities that are not trusted by default. Obtain a copy of the [cacerts](https://en.wikipedia.org/wiki/Java_KeyStore) file from a Java 11 distribution, which will include the [keytool](https://cr.openjdk.org/~jjg/8261930/docs/specs/man/keytool.html) program you will need for the following command:
+Your Software Risk Manager instance can trust self-signed certificates or certificates issued by certificate authorities that are not trusted by default. Obtain a copy of the [cacerts](https://en.wikipedia.org/wiki/Java_KeyStore) file from a Java 21 distribution, which will include the [keytool](https://cr.openjdk.org/~jjg/8261930/docs/specs/man/keytool.html) program you will need for the following command:
 
 ```bash
 keytool -import -trustcacerts -keystore ./cacerts -file /path/to/cert -alias cert-name
@@ -278,13 +278,13 @@ You will use the docker-compose.yml file to install Software Risk Manager withou
     Here is an example of a DB_URL parameter value using hostname `db-hostname` and database name `srmdb`:
 
     ```
-    "jdbc:mysql://db-hostname/srmdb?sessionVariables=sql_mode='STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'"
+    "jdbc:mysql://db-hostname/srmdb?permitMysqlScheme&sessionVariables=sql_mode='STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'"
     ```
 
     If you followed the steps required for secure transport, your connection string will look like this:
 
     ```
-    "jdbc:mysql://db-hostname/srmdb?sessionVariables=sql_mode='STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'&useSSL=true&requireSSL=true"
+    "jdbc:mysql://db-hostname/srmdb?permitMysqlScheme&sessionVariables=sql_mode='STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'&useSSL=true&requireSSL=true"
     ```
 
 4. Follow the [HTTPS](#https) instructions if your deployment requires TLS/SSL.
